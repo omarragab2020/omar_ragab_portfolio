@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../core/constants/portfolio_data.dart';
 import '../../core/utils/url_helper.dart';
 
@@ -21,7 +22,7 @@ class PortfolioController extends ChangeNotifier {
   bool _isArabic = false; // Default language: English
   String _selectedCategory = "All";
   int _activeNavIndex = 0;
-  
+
   // Terminal
   final List<TerminalEntry> _terminalHistory = [];
   bool _isMatrixMode = false;
@@ -49,14 +50,20 @@ class PortfolioController extends ChangeNotifier {
           .toList();
     } else {
       list = PortfolioData.projects
-          .where((p) => p.category.toLowerCase() == _selectedCategory.toLowerCase())
+          .where(
+            (p) => p.category.toLowerCase() == _selectedCategory.toLowerCase(),
+          )
           .toList();
     }
 
     // Sort to guarantee store-published projects appear first while preserving defined order
     list.sort((a, b) {
-      final aHasStore = (a.playStoreUrl != null || a.appStoreUrl != null) ? 1 : 0;
-      final bHasStore = (b.playStoreUrl != null || b.appStoreUrl != null) ? 1 : 0;
+      final aHasStore = (a.playStoreUrl != null || a.appStoreUrl != null)
+          ? 1
+          : 0;
+      final bHasStore = (b.playStoreUrl != null || b.appStoreUrl != null)
+          ? 1
+          : 0;
       if (aHasStore != bHasStore) {
         return bHasStore.compareTo(aHasStore);
       }
@@ -116,10 +123,17 @@ class PortfolioController extends ChangeNotifier {
       PortfolioData.terminalHelpCommands.forEach((key, val) {
         buffer.writeln("    $key : $val");
       });
-      _terminalHistory.add(TerminalEntry(command: input, response: buffer.toString().trim()));
+      _terminalHistory.add(
+        TerminalEntry(command: input, response: buffer.toString().trim()),
+      );
     } else if (cmd == "about") {
       final text = _isArabic ? PortfolioData.bioAr : PortfolioData.bioEn;
-      _terminalHistory.add(TerminalEntry(command: input, response: "👨‍💻 Omar Ragab - Flutter Developer\n$text"));
+      _terminalHistory.add(
+        TerminalEntry(
+          command: input,
+          response: "👨‍💻 Omar Ragab - Flutter Developer\n$text",
+        ),
+      );
     } else if (cmd == "skills") {
       final buffer = StringBuffer("🚀 Primary Tech Stack:\n");
       for (final cat in PortfolioData.skillCategories) {
@@ -128,36 +142,70 @@ class PortfolioController extends ChangeNotifier {
           buffer.writeln("   - ${s.name} (${(s.level * 100).toInt()}%)");
         }
       }
-      _terminalHistory.add(TerminalEntry(command: input, response: buffer.toString().trim()));
+      _terminalHistory.add(
+        TerminalEntry(command: input, response: buffer.toString().trim()),
+      );
     } else if (cmd == "projects") {
-      final buffer = StringBuffer("📦 Featured Flutter Projects (Total ${PortfolioData.projects.length}):\n");
+      final buffer = StringBuffer(
+        "📦 Featured Flutter Projects (Total ${PortfolioData.projects.length}):\n",
+      );
       for (final p in PortfolioData.projects) {
         buffer.writeln("   ${p.titleEn} [${p.category}] - ${p.subtitleEn}");
       }
-      _terminalHistory.add(TerminalEntry(command: input, response: buffer.toString().trim()));
+      _terminalHistory.add(
+        TerminalEntry(command: input, response: buffer.toString().trim()),
+      );
     } else if (cmd == "experience") {
       final buffer = StringBuffer("💼 Career Journey:\n");
       for (final e in PortfolioData.experiences) {
-        buffer.writeln("   ${e.periodEn} | ${e.roleEn} @ ${e.companyEn} (${e.locationEn})");
+        buffer.writeln(
+          "   ${e.periodEn} | ${e.roleEn} @ ${e.companyEn} (${e.locationEn})",
+        );
       }
-      _terminalHistory.add(TerminalEntry(command: input, response: buffer.toString().trim()));
+      _terminalHistory.add(
+        TerminalEntry(command: input, response: buffer.toString().trim()),
+      );
     } else if (cmd == "contact") {
-      final resp = "📬 Get in Touch with Omar:\n   Email: ${PortfolioData.email}\n   Phone/WhatsApp: ${PortfolioData.displayPhone}\n   LinkedIn: ${PortfolioData.linkedinUrl}\n   GitHub: ${PortfolioData.githubUrl}";
+      final resp =
+          "📬 Get in Touch with Omar:\n   Email: ${PortfolioData.email}\n   Phone/WhatsApp: ${PortfolioData.displayPhone}\n   LinkedIn: ${PortfolioData.linkedinUrl}\n   GitHub: ${PortfolioData.githubUrl}";
       _terminalHistory.add(TerminalEntry(command: input, response: resp));
     } else if (cmd == "cv") {
-      UrlHelper.openWhatsApp("Hi Omar, I would like to receive your latest CV PDF.");
-      _terminalHistory.add(TerminalEntry(command: input, response: "📄 Initiating CV request via WhatsApp & opening contact channel..."));
+      UrlHelper.openWhatsApp(
+        "Hi Omar, I would like to receive your latest CV PDF.",
+      );
+      _terminalHistory.add(
+        TerminalEntry(
+          command: input,
+          response: "📄 Initiating CV request via WhatsApp & opening contact channel...",
+        ),
+      );
     } else if (cmd == "sudo hire" || cmd == "hire") {
-      UrlHelper.openWhatsApp("Hello Omar, We would love to hire you for our Flutter project!");
-      _terminalHistory.add(TerminalEntry(command: input, response: "🤝 Access Granted! Opening WhatsApp direct chat with Omar..."));
+      UrlHelper.openWhatsApp(
+        "Hello Omar, We would love to hire you for our Flutter project!",
+      );
+      _terminalHistory.add(
+        TerminalEntry(
+          command: input,
+          response:
+              "🤝 Access Granted! Opening WhatsApp direct chat with Omar...",
+        ),
+      );
     } else if (cmd == "matrix") {
       _isMatrixMode = !_isMatrixMode;
-      _terminalHistory.add(TerminalEntry(command: input, response: _isMatrixMode ? "🟢 Matrix Mode ENABLED!" : "⚪ Matrix Mode DISABLED!"));
+      _terminalHistory.add(
+        TerminalEntry(
+          command: input,
+          response: _isMatrixMode
+              ? "🟢 Matrix Mode ENABLED!"
+              : "⚪ Matrix Mode DISABLED!",
+        ),
+      );
     } else {
       _terminalHistory.add(
         TerminalEntry(
           command: input,
-          response: "Command not recognized: '$input'. Type 'help' for valid commands.",
+          response:
+              "Command not recognized: '$input'. Type 'help' for valid commands.",
           isError: true,
         ),
       );
