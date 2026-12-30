@@ -163,6 +163,19 @@ class NavBar extends StatelessWidget {
               ),
               const SizedBox(width: 8),
 
+              // CV Download Button
+              IconButton(
+                onPressed: () => UrlHelper.openEmail(),
+                icon: const FaIcon(FontAwesomeIcons.filePdf, size: 15),
+                tooltip: isAr ? "تحميل السيرة الذاتية" : "Download CV",
+                style: IconButton.styleFrom(
+                  backgroundColor: isDark
+                      ? AppColors.bgDarkSecondary
+                      : AppColors.bgLightSecondary,
+                ),
+              ),
+              const SizedBox(width: 8),
+
               // Hire Me / CV Button
               ElevatedButton.icon(
                 onPressed: () => UrlHelper.openWhatsApp(),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../../core/constants/portfolio_data.dart';
 import '../../core/theme/app_colors.dart';
@@ -104,6 +105,7 @@ class _ContactSectionState extends State<ContactSection> {
         "icon": FontAwesomeIcons.envelope,
         "color": AppColors.secondary,
         "onTap": () => UrlHelper.openEmail(),
+        "copyable": true,
       },
       {
         "titleEn": "LinkedIn Profile",
@@ -139,6 +141,7 @@ class _ContactSectionState extends State<ContactSection> {
           final color = c["color"] as Color;
           final onTap = c["onTap"] as VoidCallback;
           final icon = c["icon"] as FaIconData;
+          final copyable = c["copyable"] as bool? ?? false;
 
           return InkWell(
             onTap: onTap,
@@ -193,6 +196,27 @@ class _ContactSectionState extends State<ContactSection> {
                       ],
                     ),
                   ),
+                  if (copyable)
+                    IconButton(
+                      icon: const Icon(Icons.copy_outlined, size: 12),
+                      onPressed: () {
+                        Clipboard.setData(
+                          ClipboardData(text: c["value"] as String),
+                        );
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(widget.isArabic
+                                ? "تم نسخ البريد الإلكتروني"
+                                : "Email copied"),
+                            duration: const Duration(seconds: 2),
+                          ),
+                        );
+                      },
+                      visualDensity: VisualDensity.compact,
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(),
+                      color: AppColors.primary,
+                    ),
                 ],
               ),
             ),
@@ -206,6 +230,7 @@ class _ContactSectionState extends State<ContactSection> {
         final color = c["color"] as Color;
         final onTap = c["onTap"] as VoidCallback;
         final icon = c["icon"] as FaIconData;
+        final copyable = c["copyable"] as bool? ?? false;
 
         return Padding(
           padding: const EdgeInsets.only(bottom: 14),
@@ -245,14 +270,43 @@ class _ContactSectionState extends State<ContactSection> {
                           ),
                         ),
                         const SizedBox(height: 2),
-                        Text(
-                          c["value"] as String,
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                            color: isDark ? Colors.white : AppColors.textLightPrimary,
-                          ),
-                          overflow: TextOverflow.ellipsis,
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Flexible(
+                              child: Text(
+                                c["value"] as String,
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.bold,
+                                  color: isDark ? Colors.white : AppColors.textLightPrimary,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            if (copyable)
+                              IconButton(
+                                icon: const Icon(Icons.copy_outlined, size: 16),
+                                onPressed: () {
+                                  Clipboard.setData(
+                                    ClipboardData(
+                                        text: c["value"] as String),
+                                  );
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content: Text(widget.isArabic
+                                          ? "تم نسخ البريد الإلكتروني"
+                                          : "Email copied"),
+                                      duration: const Duration(seconds: 2),
+                                    ),
+                                  );
+                                },
+                                visualDensity: VisualDensity.compact,
+                                padding: EdgeInsets.zero,
+                                constraints: const BoxConstraints(),
+                                color: AppColors.primary,
+                              ),
+                          ],
                         ),
                       ],
                     ),

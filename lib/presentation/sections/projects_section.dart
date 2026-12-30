@@ -34,6 +34,7 @@ class _ProjectsSectionState extends State<ProjectsSection> {
       {"key": "All", "labelEn": "All (9)", "labelAr": "الكل (9)"},
       {"key": "Stores", "labelEn": "App Stores (5) 🔥", "labelAr": "متاجر التطبيقات (5) 🔥"},
       {"key": "Delivery", "labelEn": "Delivery", "labelAr": "التوصيل"},
+      {"key": "Logistics", "labelEn": "Logistics", "labelAr": "اللوجستيات"},
       {"key": "Real-time", "labelEn": "Real-time", "labelAr": "الحجوزات"},
       {"key": "E-commerce", "labelEn": "E-Commerce", "labelAr": "المتاجر"},
       {"key": "Education", "labelEn": "EdTech", "labelAr": "التعليم"},

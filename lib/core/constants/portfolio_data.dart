@@ -159,8 +159,8 @@ class PortfolioData {
   static const String educationAr =
       "بكالوريوس علوم الحاسب - جامعة المنصورة (2018 - 2022)";
 
-  static const int yearsOfExperience = 2;
-  static const int totalProjects = 10;
+  static const int yearsOfExperience = 3;
+  static const int totalProjects = 11;
   static const int satisfiedUsersCount = 50000;
   static const int codeCommits = 1200;
 
@@ -235,7 +235,48 @@ class PortfolioData {
   ];
 
   static const List<ProjectModel> projects = [
-    // 1. Engeez Driver (Live Google Play & Apple App Store)
+    // 0. Engeez Water (New Project)
+    ProjectModel(
+      id: "engeez_water",
+      playStoreUrl: "https://play.google.com/store/apps/details?id=com.engeez.water",
+      titleEn: "Engeez Water (WaterCom) - Full-Stack Water Logistics System",
+      titleAr: "تطبيق إنجز للمياه (WaterCom) - منظومة متكاملة لخدمات المياه",
+      subtitleEn: "Multi-Role Delivery Ecosystem (Customer, Driver, Staff & Station Admin)",
+      subtitleAr: "منظومة توصيل مياه متكاملة (عميل، سائق، موظف، مزود خدمة)",
+      descriptionEn: "A comprehensive water distribution ecosystem connecting four stakeholders: Provider, Employee, Driver, and Customer. Engineered for complete station management, inventory control, live Socket.IO delivery tracking, and automated digital payments.",
+      descriptionAr: "منظومة متكاملة لخدمات توصيل المياه تجمع 4 أدوار في نظام واحد: مزود الخدمة، الموظف، السائق، والعميل. توفر إدارة كاملة للمحطات والمخزون، تتبع حي لمسارات التوصيل عبر Socket.IO، ونظام دفع إلكتروني متكامل.",
+      featuresEn: [
+        "Provider Lifecycle Management: Full station control, geofenced coverage areas, inventory & coupon system.",
+        "Team Management: Role-based interfaces for Staff (order processing) and Drivers (route tracking, trip management).",
+        "Live Tracking: Real-time Socket.IO map tracking for providers and instant ETA updates for customers.",
+        "Customer Experience: Precision location picker, digital wallet, E-Invoice with QR, and support/complaint system."
+      ],
+      featuresAr: [
+        "دورة حياة مزود الخدمة: إدارة المحطة بالكامل، رسم نطاق التغطية الجغرافية، وإدارة المخزون والكوبونات.",
+        "إدارة الفريق: واجهات مخصصة لكل من الموظف (تجهيز الطلبات) والسائق (إدارة الرحلات وتتبع المسارات).",
+        "التتبع المباشر: خريطة تفاعلية عبر Socket.IO لمتابعة السائقين والطلبات لحظياً.",
+        "تجربة العميل: تحديد العنوان بدقة، نظام الشكاوى، وفاتورة إلكترونية معتمدة برمز QR."
+      ],
+      techStack: ["Flutter & Dart", "Socket.IO", "Google Maps/Location Picker", "GetX"],
+      category: "Logistics",
+      icon: Icons.water_drop_rounded,
+      primaryColor: Color(0xFF0288D1),
+      isFeatured: true,
+      imagePath: "assets/projects/engeez_water.png",
+      galleryImages: [
+        "assets/projects/engeez_water.png",
+        "assets/projects/engeez_water_1.jpg",
+        "assets/projects/engeez_water_2.jpg",
+        "assets/projects/engeez_water_3.jpg",
+        "assets/projects/engeez_water_4.jpg",
+        "assets/projects/engeez_water_5.jpg",
+      ],
+      impactEn: "Streamlined logistics operations and enhanced delivery transparency for water stations.",
+      impactAr: "تحسين العمليات اللوجستية وزيادة شفافية توصيل الطلبات لمحطات المياه.",
+      architectureEn: "Modular clean architecture supporting complex multi-role state orchestration.",
+      architectureAr: "معمارية نظيفة نمطية تدعم تنظيم حالة الأدوار المتعددة."
+    ),
+
     ProjectModel(
       id: "engeez_delivery",
       playStoreUrl: "https://play.google.com/store/apps/details?id=com.neuss.engeezdriverapp&pcampaignid=web_share",

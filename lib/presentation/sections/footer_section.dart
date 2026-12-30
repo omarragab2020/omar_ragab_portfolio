@@ -89,8 +89,8 @@ class FooterSection extends StatelessWidget {
               children: [
                 Text(
                   isArabic
-                      ? "© 2026 عمر رجب • تم التطوير بـ Flutter و Clean Architecture"
-                      : "© 2026 Omar Ragab • Crafted with Flutter & Clean Architecture",
+                      ? "© 2026 عمر رجب • صُمِّم وبُنِي بيد professionelle في المنصورة، مصر"
+                      : "© 2026 Omar Ragab • Designed & Built by Hand in Mansoura, Egypt",
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 12,
@@ -140,8 +140,8 @@ class FooterSection extends StatelessWidget {
                 Expanded(
                   child: Text(
                     isArabic
-                        ? "© 2026 عمر رجب • تم التطوير بـ Flutter و Clean Architecture"
-                        : "© 2026 Omar Ragab • Crafted with Flutter & Clean Architecture",
+                        ? "© 2026 عمر رجب • صُمِّم وبُنِي بيد احترافية في المنصورة، مصر"
+                        : "© 2026 Omar Ragab • Designed & Built by Hand in Mansoura, Egypt",
                     style: TextStyle(
                       fontSize: 12,
                       color: isDark

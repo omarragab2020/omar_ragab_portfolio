@@ -93,21 +93,21 @@ class HeroSection extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
-                  width: 7,
-                  height: 7,
+                  width: 8,
+                  height: 8,
                   decoration: const BoxDecoration(
-                    color: AppColors.accent,
+                    color: AppColors.success,
                     shape: BoxShape.circle,
                   ),
                 ),
-                const SizedBox(width: 6),
+                const SizedBox(width: 8),
                 Text(
                   isArabic
                       ? "متاح للعمل (Full-time & Remote)"
-                      : "Available for Roles & Projects",
+                      : "Available for new projects",
                   style: const TextStyle(
-                    color: AppColors.accent,
-                    fontSize: 11,
+                    color: AppColors.success,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -331,7 +331,7 @@ class HeroSection extends StatelessWidget {
                 width: 8,
                 height: 8,
                 decoration: const BoxDecoration(
-                  color: AppColors.accent,
+                  color: AppColors.success,
                   shape: BoxShape.circle,
                 ),
               ),
@@ -339,9 +339,9 @@ class HeroSection extends StatelessWidget {
               Text(
                 isArabic
                     ? "متاح للعمل (Full-time & Remote Projects)"
-                    : "Available for Full-time & Remote Roles",
+                    : "Available for new projects",
                 style: const TextStyle(
-                  color: AppColors.accent,
+                  color: AppColors.success,
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
                 ),
