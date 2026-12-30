@@ -50,7 +50,7 @@ class _TimelineCardState extends State<TimelineCard> {
                   gradient: isCurrent
                       ? AppColors.heroGradient
                       : const LinearGradient(
-                          colors: [AppColors.primary, AppColors.purpleNeon],
+                          colors: [AppColors.primary, AppColors.secondary],
                         ),
                   boxShadow: [
                     BoxShadow(

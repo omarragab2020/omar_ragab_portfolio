@@ -126,10 +126,12 @@ class AboutSection extends StatelessWidget {
               const SizedBox(height: 12),
               Text(
                 f["value"] as String,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.w900,
-                  color: AppColors.textDarkPrimary,
+                  color: isDark
+                      ? AppColors.textDarkPrimary
+                      : AppColors.textLightPrimary,
                 ),
               ),
               const SizedBox(height: 6),
@@ -231,10 +233,12 @@ class AboutSection extends StatelessWidget {
               children: [
                 Text(
                   isArabic ? "بكالوريوس علوم الحاسب" : "B.S. Computer Science",
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.textDarkPrimary,
+                    color: isDark
+                        ? AppColors.textDarkPrimary
+                        : AppColors.textLightPrimary,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -261,10 +265,12 @@ class AboutSection extends StatelessWidget {
       children: [
         Text(
           isArabic ? "الأرقام تتحدث" : "By the Numbers",
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w800,
-            color: AppColors.textDarkPrimary,
+            color: isDark
+                ? AppColors.textDarkPrimary
+                : AppColors.textLightPrimary,
           ),
         ),
         const SizedBox(height: 16),
@@ -323,7 +329,7 @@ class AboutSection extends StatelessWidget {
               ],
             ),
           );
-        }).toList(),
+        }),
       ],
     );
   }
@@ -376,7 +382,7 @@ class AboutSection extends StatelessWidget {
               ),
             ],
           ),
-        ),
+        );
       }).toList(),
     );
   }

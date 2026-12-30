@@ -36,7 +36,7 @@ class StatsSection extends StatelessWidget {
         "labelEn": "Git Commits & Pulls",
         "labelAr": "مساهمة وكود نظيف",
         "icon": Icons.commit_rounded,
-        "color": AppColors.pinkNeon,
+        "color": AppColors.primaryDark,
       },
     ];
 
