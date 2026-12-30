@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+
 import '../../core/constants/portfolio_data.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/responsive.dart';
@@ -158,9 +159,7 @@ class _ContactSectionState extends State<ContactSection> {
                       color: color.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: Center(
-                      child: FaIcon(icon, color: color, size: 15),
-                    ),
+                    child: Center(child: FaIcon(icon, color: color, size: 15)),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
@@ -188,7 +187,9 @@ class _ContactSectionState extends State<ContactSection> {
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.bold,
-                            color: isDark ? Colors.white : AppColors.textLightPrimary,
+                            color: isDark
+                                ? Colors.white
+                                : AppColors.textLightPrimary,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -205,9 +206,11 @@ class _ContactSectionState extends State<ContactSection> {
                         );
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: Text(widget.isArabic
-                                ? "تم نسخ البريد الإلكتروني"
-                                : "Email copied"),
+                            content: Text(
+                              widget.isArabic
+                                  ? "تم نسخ البريد الإلكتروني"
+                                  : "Email copied",
+                            ),
                             duration: const Duration(seconds: 2),
                           ),
                         );
@@ -248,9 +251,7 @@ class _ContactSectionState extends State<ContactSection> {
                       color: color.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: Center(
-                      child: FaIcon(icon, color: color, size: 20),
-                    ),
+                    child: Center(child: FaIcon(icon, color: color, size: 20)),
                   ),
                   const SizedBox(width: 16),
                   Expanded(
@@ -279,7 +280,9 @@ class _ContactSectionState extends State<ContactSection> {
                                 style: TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.bold,
-                                  color: isDark ? Colors.white : AppColors.textLightPrimary,
+                                  color: isDark
+                                      ? Colors.white
+                                      : AppColors.textLightPrimary,
                                 ),
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -289,14 +292,15 @@ class _ContactSectionState extends State<ContactSection> {
                                 icon: const Icon(Icons.copy_outlined, size: 16),
                                 onPressed: () {
                                   Clipboard.setData(
-                                    ClipboardData(
-                                        text: c["value"] as String),
+                                    ClipboardData(text: c["value"] as String),
                                   );
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
-                                      content: Text(widget.isArabic
-                                          ? "تم نسخ البريد الإلكتروني"
-                                          : "Email copied"),
+                                      content: Text(
+                                        widget.isArabic
+                                            ? "تم نسخ البريد الإلكتروني"
+                                            : "Email copied",
+                                      ),
                                       duration: const Duration(seconds: 2),
                                     ),
                                   );
@@ -394,7 +398,9 @@ class _ContactSectionState extends State<ContactSection> {
             controller: _messageController,
             maxLines: isMobile ? 3 : 4,
             decoration: InputDecoration(
-              labelText: widget.isArabic ? "تفاصيل الرسالة أو المشروع" : "Project Details / Message",
+              labelText: widget.isArabic
+                  ? "تفاصيل الرسالة أو المشروع"
+                  : "Project Details / Message",
               alignLabelWithHint: true,
               prefixIcon: const Padding(
                 padding: EdgeInsets.only(bottom: 35),
@@ -423,9 +429,14 @@ class _ContactSectionState extends State<ContactSection> {
             height: isMobile ? 44 : 50,
             child: ElevatedButton.icon(
               onPressed: _sendMessage,
-              icon: FaIcon(FontAwesomeIcons.paperPlane, size: isMobile ? 14 : 16),
+              icon: FaIcon(
+                FontAwesomeIcons.paperPlane,
+                size: isMobile ? 14 : 16,
+              ),
               label: Text(
-                widget.isArabic ? "إرسال الرسالة عبر واتساب" : "Send via WhatsApp",
+                widget.isArabic
+                    ? "إرسال الرسالة عبر واتساب"
+                    : "Send via WhatsApp",
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: isMobile ? 13 : 15,

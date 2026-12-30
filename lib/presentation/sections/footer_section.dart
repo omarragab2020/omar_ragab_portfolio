@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+
 import '../../core/constants/portfolio_data.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/responsive.dart';
@@ -44,10 +45,7 @@ class FooterSection extends StatelessWidget {
               // Logo & Name
               Row(
                 children: [
-                  const ProfileAvatar(
-                    size: 32,
-                    showBorder: true,
-                  ),
+                  const ProfileAvatar(size: 32, showBorder: true),
                   const SizedBox(width: 10),
                   Text(
                     isArabic ? PortfolioData.nameAr : PortfolioData.nameEn,
@@ -201,9 +199,7 @@ class FooterSection extends StatelessWidget {
       icon: FaIcon(icon, size: 14),
       tooltip: tooltip,
       style: IconButton.styleFrom(
-        backgroundColor: isDark
-            ? AppColors.bgDarkCard
-            : AppColors.bgLightCard,
+        backgroundColor: isDark ? AppColors.bgDarkCard : AppColors.bgLightCard,
         foregroundColor: isDark ? Colors.white70 : Colors.black87,
         padding: const EdgeInsets.all(9),
         shape: RoundedRectangleBorder(
