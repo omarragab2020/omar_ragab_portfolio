@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import '../../core/constants/portfolio_data.dart';
 import '../controllers/portfolio_controller.dart';
 import '../../core/theme/app_colors.dart';
 import '../widgets/project_card.dart';
@@ -31,11 +33,18 @@ class _ProjectsSectionState extends State<ProjectsSection> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     final categories = [
-      {"key": "All", "labelEn": "All (9)", "labelAr": "الكل (9)"},
-      {"key": "Stores", "labelEn": "App Stores (5) 🔥", "labelAr": "متاجر التطبيقات (5) 🔥"},
+      {
+        "key": "All",
+        "labelEn": "All (${PortfolioData.totalProjects})",
+        "labelAr": "الكل (${PortfolioData.totalProjects})",
+      },
+      {
+        "key": "Stores",
+        "labelEn": "App Stores (${PortfolioData.storeProjectsCount}) 🔥",
+        "labelAr": "متاجر التطبيقات (${PortfolioData.storeProjectsCount}) 🔥",
+      },
       {"key": "Delivery", "labelEn": "Delivery", "labelAr": "التوصيل"},
       {"key": "Logistics", "labelEn": "Logistics", "labelAr": "اللوجستيات"},
-      {"key": "Real-time", "labelEn": "Real-time", "labelAr": "الحجوزات"},
       {"key": "E-commerce", "labelEn": "E-Commerce", "labelAr": "المتاجر"},
       {"key": "Education", "labelEn": "EdTech", "labelAr": "التعليم"},
       {"key": "Islamic", "labelEn": "Islamic", "labelAr": "إسلامي"},
@@ -82,21 +91,22 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                     color: isSelected
                         ? Colors.white
                         : (isDark
-                            ? AppColors.textDarkSecondary
-                            : AppColors.textLightSecondary),
+                              ? AppColors.textDarkSecondary
+                              : AppColors.textLightSecondary),
                   ),
                 ),
                 selectedColor: AppColors.primary,
-                backgroundColor:
-                    isDark ? AppColors.bgDarkCard : AppColors.bgLightCard,
+                backgroundColor: isDark
+                    ? AppColors.bgDarkCard
+                    : AppColors.bgLightCard,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(20),
                   side: BorderSide(
                     color: isSelected
                         ? AppColors.primary
                         : (isDark
-                            ? AppColors.borderDark
-                            : AppColors.borderLight),
+                              ? AppColors.borderDark
+                              : AppColors.borderLight),
                   ),
                 ),
                 onSelected: (_) {
@@ -156,7 +166,10 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                       children: [
                         // Prev Button
                         IconButton(
-                          icon: const Icon(Icons.arrow_back_ios_rounded, size: 14),
+                          icon: const Icon(
+                            Icons.arrow_back_ios_rounded,
+                            size: 14,
+                          ),
                           onPressed: _currentPage > 0
                               ? () {
                                   _pageController.previousPage(
@@ -188,8 +201,8 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                                 color: _currentPage == dotIndex
                                     ? AppColors.primary
                                     : (isDark
-                                        ? Colors.white24
-                                        : Colors.black26),
+                                          ? Colors.white24
+                                          : Colors.black26),
                                 borderRadius: BorderRadius.circular(3),
                               ),
                             ),
@@ -199,7 +212,10 @@ class _ProjectsSectionState extends State<ProjectsSection> {
 
                         // Next Button
                         IconButton(
-                          icon: const Icon(Icons.arrow_forward_ios_rounded, size: 14),
+                          icon: const Icon(
+                            Icons.arrow_forward_ios_rounded,
+                            size: 14,
+                          ),
                           onPressed: _currentPage < projects.length - 1
                               ? () {
                                   _pageController.nextPage(

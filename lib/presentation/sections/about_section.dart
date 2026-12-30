@@ -52,14 +52,14 @@ class AboutSection extends StatelessWidget {
       {
         "labelEn": "Years Experience",
         "labelAr": "سنوات خبرة",
-        "value": "3+",
+        "value": "${PortfolioData.yearsOfExperience}+",
         "icon": Icons.timeline_rounded,
         "color": AppColors.primary,
       },
       {
         "labelEn": "Production Apps",
         "labelAr": "تطبيقات إنتاجية",
-        "value": "9+",
+        "value": "${PortfolioData.totalProjects}",
         "icon": Icons.mobile_friendly_rounded,
         "color": AppColors.secondary,
       },
@@ -73,7 +73,7 @@ class AboutSection extends StatelessWidget {
       {
         "labelEn": "Store Apps",
         "labelAr": "تطبيقات على المتاجر",
-        "value": "5",
+        "value": "${PortfolioData.storeProjectsCount}",
         "icon": Icons.store_rounded,
         "color": AppColors.primaryDark,
       },
@@ -278,17 +278,17 @@ class AboutSection extends StatelessWidget {
           {
             "labelEn": "Production Apps",
             "labelAr": "تطبيقات إنتاجية",
-            "value": "9+",
+            "value": "${PortfolioData.totalProjects}",
           },
           {
             "labelEn": "Store Deployments",
             "labelAr": "نشر على المتاجر",
-            "value": "5",
+            "value": "${PortfolioData.storeProjectsCount}",
           },
           {
             "labelEn": "Years Experience",
             "labelAr": "سنوات خبرة",
-            "value": "3+",
+            "value": "${PortfolioData.yearsOfExperience}+",
           },
         ].map((item) {
           return Padding(

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import '../../core/constants/portfolio_data.dart';
 import '../../core/theme/app_colors.dart';
 import 'glass_container.dart';
 
@@ -11,16 +13,16 @@ class StatsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final stats = [
       {
-        "value": "2+",
+        "value": "${PortfolioData.yearsOfExperience}+",
         "labelEn": "Years of Experience",
         "labelAr": "سنوات من الخبرة العملية",
         "icon": Icons.work_history_rounded,
         "color": AppColors.primary,
       },
       {
-        "value": "10+",
+        "value": "${PortfolioData.totalProjects}",
         "labelEn": "Completed Projects",
-        "labelAr": "تطبيق ومشاريع منجزة",
+        "labelAr": "مشاريع وتطبيقات منجزة",
         "icon": Icons.phone_android_rounded,
         "color": AppColors.secondary,
       },
@@ -32,10 +34,11 @@ class StatsSection extends StatelessWidget {
         "color": AppColors.accent,
       },
       {
-        "value": "1200+",
-        "labelEn": "Git Commits & Pulls",
-        "labelAr": "مساهمة وكود نظيف",
-        "icon": Icons.commit_rounded,
+        "value": "${PortfolioData.storeProjectsCount}",
+        "labelEn": "Store-Published Apps",
+        "labelAr": "تطبيقات منشورة بالمتاجر",
+        "icon": Icons.storefront_rounded,
+        "color": AppColors.pinkNeon,
         "color": AppColors.primaryDark,
       },
     ];
@@ -43,7 +46,8 @@ class StatsSection extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final isMobile = constraints.maxWidth < 650;
-        final isTablet = constraints.maxWidth >= 650 && constraints.maxWidth < 1000;
+        final isTablet =
+            constraints.maxWidth >= 650 && constraints.maxWidth < 1000;
 
         return GridView.builder(
           shrinkWrap: true,

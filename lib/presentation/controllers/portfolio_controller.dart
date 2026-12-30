@@ -53,12 +53,12 @@ class PortfolioController extends ChangeNotifier {
           .toList();
     }
 
-    // Sort to guarantee store-published projects always appear first
+    // Sort to guarantee store-published projects appear first while preserving defined order
     list.sort((a, b) {
-      final aStore = (a.playStoreUrl != null ? 1 : 0) + (a.appStoreUrl != null ? 1 : 0);
-      final bStore = (b.playStoreUrl != null ? 1 : 0) + (b.appStoreUrl != null ? 1 : 0);
-      if (aStore != bStore) {
-        return bStore.compareTo(aStore);
+      final aHasStore = (a.playStoreUrl != null || a.appStoreUrl != null) ? 1 : 0;
+      final bHasStore = (b.playStoreUrl != null || b.appStoreUrl != null) ? 1 : 0;
+      if (aHasStore != bHasStore) {
+        return bHasStore.compareTo(aHasStore);
       }
       return 0;
     });

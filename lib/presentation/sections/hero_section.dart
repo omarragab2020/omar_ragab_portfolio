@@ -224,7 +224,9 @@ class HeroSection extends StatelessWidget {
                   onPressed: onViewProjects,
                   icon: const Icon(Icons.rocket_launch_rounded, size: 15),
                   label: Text(
-                    isArabic ? "المشاريع (9)" : "Projects (9)",
+                    isArabic
+                        ? "المشاريع (${PortfolioData.totalProjects})"
+                        : "Projects (${PortfolioData.totalProjects})",
                     style: const TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.bold,
@@ -445,7 +447,9 @@ class HeroSection extends StatelessWidget {
               onPressed: onViewProjects,
               icon: const Icon(Icons.rocket_launch_rounded, size: 18),
               label: Text(
-                isArabic ? "استعراض المشاريع (9)" : "Explore Projects (9)",
+                isArabic
+                    ? "استعراض المشاريع (${PortfolioData.totalProjects})"
+                    : "Explore Projects (${PortfolioData.totalProjects})",
               ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,

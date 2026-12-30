@@ -143,13 +143,13 @@ class PortfolioData {
   static const String profileImage = "assets/images/omar_profile.jpg";
 
   static const String bioEn =
-      "Mid-Level Flutter Developer with 2+ years of commercial experience engineering scalable cross-platform mobile apps for Android, iOS & Web. "
+      "Mid-Level Flutter Developer with 3+ years of commercial experience engineering scalable cross-platform mobile apps for Android, iOS & Web. "
       "Proven expertise in Clean Architecture, reactive State Management (GetX, BLoC, Provider), real-time WebSockets & Pusher streams, "
       "complex RESTful APIs, and backend ecosystems (Firebase, Supabase). "
       "Experienced in remote collaboration, translating Figma prototypes into pixel-perfect 60fps applications, and writing robust, maintainable Dart code ready for production.";
 
   static const String bioAr =
-      "مطور تطبيقات Flutter بمستوى Mid-Level يمتلك خبرة عملية لأكثر من سنتين (+2) في بناء وتطوير تطبيقات الموبايل التجارية متعددة المنصات (Android, iOS & Web). "
+      "مطور تطبيقات Flutter بمستوى Mid-Level يمتلك خبرة عملية لأكثر من 3 سنوات (+3) في بناء وتطوير تطبيقات الموبايل التجارية متعددة المنصات (Android, iOS & Web). "
       "خبرة قوية في تطبيق المعمارية النظيفة (Clean Architecture)، وإدارة الحالة (GetX, BLoC, Provider)، والربط اللحظي عبر WebSockets و Pusher، "
       "وتكاملات الـ REST APIs و Firebase و Supabase. "
       "متمكن من العمل الفعّال ضمن فرق العمل عن بُعد (Remote Teams)، وتحويل تصاميم Figma بدقة متناهية مع كود نظيف وسهل الصيانة وقابل للتوسع.";
@@ -160,7 +160,10 @@ class PortfolioData {
       "بكالوريوس علوم الحاسب - جامعة المنصورة (2018 - 2022)";
 
   static const int yearsOfExperience = 3;
-  static const int totalProjects = 11;
+  static const int totalProjects = 10;
+  static int get storeProjectsCount => projects
+      .where((p) => p.playStoreUrl != null || p.appStoreUrl != null)
+      .length;
   static const int satisfiedUsersCount = 50000;
   static const int codeCommits = 1200;
 
@@ -973,7 +976,7 @@ class PortfolioData {
     "help": "Displays available terminal commands",
     "about": "Print developer background and engineering value",
     "skills": "Lists primary technical stack and proficiencies",
-    "projects": "Lists all 9 featured production applications",
+    "projects": "Lists all featured production applications",
     "quran": "Explore full Islamic Curriculum & Quran Super-App features",
     "experience": "Displays work experience timeline",
     "why-hire": "Summary of why Omar brings immediate value to your team",
