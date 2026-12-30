@@ -38,7 +38,6 @@ class StatsSection extends StatelessWidget {
         "labelEn": "Store-Published Apps",
         "labelAr": "تطبيقات منشورة بالمتاجر",
         "icon": Icons.storefront_rounded,
-        "color": AppColors.pinkNeon,
         "color": AppColors.primaryDark,
       },
     ];
