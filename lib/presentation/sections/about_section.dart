@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../core/constants/portfolio_data.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/responsive.dart';
 import '../widgets/section_title.dart';
@@ -14,8 +13,43 @@ class AboutSection extends StatelessWidget {
     final isMobile = Responsive.isMobile(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
+    final quickInfoCards = [
+      _buildInfoCard(
+        isDark: isDark,
+        icon: Icons.school_rounded,
+        color: AppColors.primary,
+        title: isArabic ? "التعليم" : "Education",
+        value: isArabic
+            ? "بكالوريوس علوم الحاسب"
+            : "B.S. Computer Science",
+        subtitle: isArabic
+            ? "جامعة المنصورة (2018 - 2022)"
+            : "Mansoura University (2018 - 2022)",
+      ),
+      _buildInfoCard(
+        isDark: isDark,
+        icon: Icons.location_on_rounded,
+        color: AppColors.secondary,
+        title: isArabic ? "الموقع والعمل" : "Location & Work Mode",
+        value: isArabic ? "المنصورة، مصر" : "Mansoura, Egypt",
+        subtitle: isArabic
+            ? "متاح للعمل عن بُعد محلياً وعالمياً"
+            : "Open to Remote Globally",
+      ),
+      _buildInfoCard(
+        isDark: isDark,
+        icon: Icons.translate_rounded,
+        color: AppColors.accent,
+        title: isArabic ? "اللغات" : "Languages",
+        value: isArabic ? "العربية (اللغة الأم)" : "Arabic (Native)",
+        subtitle: isArabic
+            ? "الإنجليزية (متقدم تقنياً)"
+            : "English (Technical & Written)",
+      ),
+    ];
+
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: isMobile ? 24 : 48),
+      padding: EdgeInsets.symmetric(vertical: isMobile ? 20 : 40),
       child: Column(
         children: [
           SectionTitle(
@@ -24,193 +58,53 @@ class AboutSection extends StatelessWidget {
                 ? "شغف بهندسة التطبيقات المتقدمة"
                 : "Passionate Mobile Engineer",
             subtitle: isArabic
-                ? "أبني تطبيقات محمولة عالية الأداء، موثوقة، وقابلة للتوسع باستخدام أحدث معايير هندسة البرمجيات."
-                : "Building high-performance, reliable, and scalable mobile apps using modern software engineering standards.",
+                ? "خلفية أكاديمية قوية وخبرة عملية في تحويل الأفكار لتطبيقات مستقرة على المتاجر."
+                : "Strong CS background and hands-on experience turning ideas into reliable store-ready apps.",
             icon: Icons.person_pin_rounded,
           ),
-          SizedBox(height: isMobile ? 24 : 40),
+          SizedBox(height: isMobile ? 20 : 32),
 
-          // Fact Grid - Professional credibility metrics
-          if (!isMobile) _buildFactGrid(context, isDark),
-          if (!isMobile) const SizedBox(height: 40),
+          // Unique Quick Info Cards (Education, Location, Languages) — no duplicate stats or bio
+          if (isMobile)
+            Column(
+              children: quickInfoCards
+                  .map((card) => Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: card,
+                      ))
+                  .toList(),
+            )
+          else
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (int i = 0; i < quickInfoCards.length; i++) ...[
+                  Expanded(child: quickInfoCards[i]),
+                  if (i < quickInfoCards.length - 1) const SizedBox(width: 16),
+                ],
+              ],
+            ),
 
-          // Bio text with two columns on desktop
-          if (isMobile) _buildMobileBio(context, isDark),
-          if (!isMobile) _buildDesktopBio(context, isDark),
+          SizedBox(height: isMobile ? 20 : 28),
 
-          const SizedBox(height: 32),
-
-          // Skills chips grid (compact horizontal)
-          _buildSkillsChips(context, isDark, isMobile),
+          // Core Focus Chips
+          _buildFocusChips(isDark, isMobile),
         ],
       ),
     );
   }
 
-  Widget _buildFactGrid(BuildContext context, bool isDark) {
-    final facts = [
-      {
-        "labelEn": "Years Experience",
-        "labelAr": "سنوات خبرة",
-        "value": "${PortfolioData.yearsOfExperience}+",
-        "icon": Icons.timeline_rounded,
-        "color": AppColors.primary,
-      },
-      {
-        "labelEn": "Production Apps",
-        "labelAr": "تطبيقات إنتاجية",
-        "value": "${PortfolioData.totalProjects}",
-        "icon": Icons.mobile_friendly_rounded,
-        "color": AppColors.secondary,
-      },
-      {
-        "labelEn": "Users Served",
-        "labelAr": "مستخدمين",
-        "value": "50K+",
-        "icon": Icons.people_rounded,
-        "color": AppColors.accent,
-      },
-      {
-        "labelEn": "Store Apps",
-        "labelAr": "تطبيقات على المتاجر",
-        "value": "${PortfolioData.storeProjectsCount}",
-        "icon": Icons.store_rounded,
-        "color": AppColors.primaryDark,
-      },
-    ];
-
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 4,
-        crossAxisSpacing: 16,
-        mainAxisSpacing: 16,
-        childAspectRatio: 1.1,
-      ),
-      itemCount: facts.length,
-      itemBuilder: (context, index) {
-        final f = facts[index];
-        return Container(
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            color: isDark ? AppColors.bgDarkSecondary : AppColors.bgLightCard,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: isDark ? AppColors.borderDark : AppColors.borderLight,
-              width: 1,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.05),
-                blurRadius: 10,
-                spreadRadius: 0,
-              ),
-            ],
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: (f["color"] as Color).withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Icon(
-                  f["icon"] as IconData,
-                  color: f["color"] as Color,
-                  size: 24,
-                ),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                f["value"] as String,
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.w900,
-                  color: isDark
-                      ? AppColors.textDarkPrimary
-                      : AppColors.textLightPrimary,
-                ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                isArabic ? f["labelAr"] as String : f["labelEn"] as String,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: isDark
-                      ? AppColors.textDarkSecondary
-                      : AppColors.textLightSecondary,
-                  height: 1.3,
-                ),
-                textAlign: TextAlign.center,
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildMobileBio(BuildContext context, bool isDark) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Text(
-          isArabic ? PortfolioData.bioAr : PortfolioData.bioEn,
-          style: TextStyle(
-            fontSize: 15,
-            height: 1.7,
-            color: isDark
-                ? AppColors.textDarkSecondary
-                : AppColors.textLightSecondary,
-          ),
-          textAlign: TextAlign.center,
-        ),
-        const SizedBox(height: 24),
-        _buildEducationRow(context, isDark),
-      ],
-    );
-  }
-
-  Widget _buildDesktopBio(BuildContext context, bool isDark) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          flex: 5,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                isArabic ? PortfolioData.bioAr : PortfolioData.bioEn,
-                style: TextStyle(
-                  fontSize: 16,
-                  height: 1.8,
-                  color: isDark
-                      ? AppColors.textDarkSecondary
-                      : AppColors.textLightSecondary,
-                ),
-              ),
-              const SizedBox(height: 24),
-              _buildEducationRow(context, isDark),
-            ],
-          ),
-        ),
-        const SizedBox(width: 40),
-        Expanded(
-          flex: 4,
-          child: _buildAboutStats(context, isDark),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildEducationRow(BuildContext context, bool isDark) {
+  Widget _buildInfoCard({
+    required bool isDark,
+    required IconData icon,
+    required Color color,
+    required String title,
+    required String value,
+    required String subtitle,
+  }) {
     return Container(
-      padding: const EdgeInsets.all(20),
+      width: double.infinity,
+      padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: isDark ? AppColors.bgDarkSecondary : AppColors.bgLightCard,
         borderRadius: BorderRadius.circular(16),
@@ -220,11 +114,15 @@ class AboutSection extends StatelessWidget {
         ),
       ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            Icons.school_rounded,
-            color: AppColors.primary,
-            size: 24,
+          Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.14),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Icon(icon, color: color, size: 22),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -232,20 +130,31 @@ class AboutSection extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  isArabic ? "بكالوريوس علوم الحاسب" : "B.S. Computer Science",
+                  title,
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w600,
+                    color: isDark
+                        ? AppColors.textDarkMuted
+                        : AppColors.textLightMuted,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  value,
                   style: TextStyle(
                     fontSize: 14,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w800,
                     color: isDark
                         ? AppColors.textDarkPrimary
                         : AppColors.textLightPrimary,
                   ),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 2),
                 Text(
-                  isArabic ? "جامعة المنصورة (2018 - 2022)" : "Mansoura University (2018 - 2022)",
+                  subtitle,
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 12.5,
                     color: isDark
                         ? AppColors.textDarkSecondary
                         : AppColors.textLightSecondary,
@@ -259,89 +168,44 @@ class AboutSection extends StatelessWidget {
     );
   }
 
-  Widget _buildAboutStats(BuildContext context, bool isDark) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          isArabic ? "الأرقام تتحدث" : "By the Numbers",
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w800,
-            color: isDark
-                ? AppColors.textDarkPrimary
-                : AppColors.textLightPrimary,
-          ),
-        ),
-        const SizedBox(height: 16),
-        ...[
-          {
-            "labelEn": "Production Apps",
-            "labelAr": "تطبيقات إنتاجية",
-            "value": "${PortfolioData.totalProjects}",
-          },
-          {
-            "labelEn": "Store Deployments",
-            "labelAr": "نشر على المتاجر",
-            "value": "${PortfolioData.storeProjectsCount}",
-          },
-          {
-            "labelEn": "Years Experience",
-            "labelAr": "سنوات خبرة",
-            "value": "${PortfolioData.yearsOfExperience}+",
-          },
-        ].map((item) {
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 16),
-            child: Row(
-              children: [
-                Container(
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    color: AppColors.primary.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Center(
-                    child: Text(
-                      item["value"] as String,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w900,
-                        color: AppColors.primary,
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    isArabic ? item["labelAr"] as String : item["labelEn"] as String,
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: isDark
-                          ? AppColors.textDarkSecondary
-                          : AppColors.textLightSecondary,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          );
-        }),
-      ],
-    );
-  }
-
-  Widget _buildSkillsChips(BuildContext context, bool isDark, bool isMobile) {
+  Widget _buildFocusChips(bool isDark, bool isMobile) {
     final highlights = [
-      {"icon": Icons.architecture_rounded, "titleEn": "Clean Architecture", "titleAr": "Clean Architecture", "color": AppColors.primary},
-      {"icon": Icons.speed_rounded, "titleEn": "Real-Time Apps", "titleAr": "تطبيقات Real-Time", "color": AppColors.secondary},
-      {"icon": Icons.layers_rounded, "titleEn": "BLoC & Cubit", "titleAr": "BLoC & Cubit", "color": AppColors.primaryDark},
-      {"icon": Icons.verified_user_rounded, "titleEn": "CI/CD & Stores", "titleAr": "نشر ومتاجر", "color": AppColors.secondary},
-      {"icon": Icons.offline_bolt_rounded, "titleEn": "Offline-First", "titleAr": "Offline-First", "color": AppColors.accent},
-      {"icon": Icons.map_rounded, "titleEn": "Maps & GPS", "titleAr": "خرائط و GPS", "color": AppColors.primary},
+      {
+        "icon": Icons.architecture_rounded,
+        "titleEn": "Clean Architecture",
+        "titleAr": "Clean Architecture",
+        "color": AppColors.primary,
+      },
+      {
+        "icon": Icons.speed_rounded,
+        "titleEn": "Real-Time Apps",
+        "titleAr": "تطبيقات Real-Time",
+        "color": AppColors.secondary,
+      },
+      {
+        "icon": Icons.layers_rounded,
+        "titleEn": "BLoC & Cubit",
+        "titleAr": "BLoC & Cubit",
+        "color": AppColors.primaryDark,
+      },
+      {
+        "icon": Icons.verified_user_rounded,
+        "titleEn": "CI/CD & Stores",
+        "titleAr": "نشر ومتاجر",
+        "color": AppColors.secondary,
+      },
+      {
+        "icon": Icons.offline_bolt_rounded,
+        "titleEn": "Offline-First",
+        "titleAr": "Offline-First",
+        "color": AppColors.accent,
+      },
+      {
+        "icon": Icons.map_rounded,
+        "titleEn": "Maps & GPS",
+        "titleAr": "خرائط و GPS",
+        "color": AppColors.primary,
+      },
     ];
 
     return Wrap(
@@ -373,11 +237,15 @@ class AboutSection extends StatelessWidget {
               ),
               const SizedBox(width: 6),
               Text(
-                isArabic ? item["titleAr"] as String : item["titleEn"] as String,
+                isArabic
+                    ? item["titleAr"] as String
+                    : item["titleEn"] as String,
                 style: TextStyle(
                   fontSize: isMobile ? 12 : 13,
                   fontWeight: FontWeight.w600,
-                  color: isDark ? AppColors.textDarkSecondary : AppColors.textLightSecondary,
+                  color: isDark
+                      ? AppColors.textDarkSecondary
+                      : AppColors.textLightSecondary,
                 ),
               ),
             ],
