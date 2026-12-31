@@ -452,13 +452,13 @@ class PortfolioData {
       impactEn: "Published on Apple App Store; reduced payroll timesheet processing overhead by 80% and eliminated human calculation errors.",
       impactAr: "منشور على Apple App Store؛ قلل من وقت معالجة مسيرات الرواتب وساعات العمل بنسبة 80% وقضى تماماً على أخطاء التسجيل اليدوي.",
     ),
-    // 4. Manhaj Quran (Live Google Play Store)
+    // 4. Darb Quran (Live Google Play Store)
     ProjectModel(
       id: "quran_manhaj_app",
       playStoreUrl:
           "https://play.google.com/store/apps/details?id=com.omar.qurankareem2",
-      titleEn: "Manhaj - Al-Mus-haf Al-Mugawwad & Islamic SuperApp",
-      titleAr: "تطبيق منهج (المصحف المجود والمنهج الإسلامي الشامل)",
+      titleEn: "Darb - Al-Mus-haf Al-Mugawwad & Islamic SuperApp",
+      titleAr: "تطبيق درب (المصحف المجود والتطبيق الإسلامي الشامل)",
       subtitleEn: "Full Quran SuperApp with Tajweed, Tafseer, GPS Salah Alarms, Audio & 40 Hadith",
       subtitleAr: "تطبيق إسلامي فائق يشمل المصحف المجود، التلاوات الصوتية، الأربعين النووية، ومواقيت الصلاة الفلكية",
       descriptionEn: "A comprehensive, production-grade Islamic SuperApp published on Google Play. Features color-coded Tajweed Mushaf with high-fidelity vector fonts (HafsSmart, me_quran), full-text Quranic search engine with live highlight matching, complete 40 Nawawiyya Hadith encyclopedia with offline commentaries, smart digital Sebha with custom haptic vibration feedback, background audio streaming from 20+ world-renowned reciters (just_audio & AudioService) with lock-screen media controls, and astronomical GPS prayer calculation with persistent background Athan alarms (Adhan, AndroidAlarmManager, AwesomeNotifications).",
