@@ -22,6 +22,7 @@ class NavBar extends StatelessWidget {
     final controller = context.watch<PortfolioController>();
     final isDark = controller.isDarkMode;
     final isAr = controller.isArabic;
+    final isMobile = Responsive.isMobile(context);
 
     final navItems = isAr
         ? ["الرئيسية", "عني", "الخبرات", "المشاريع", "المهارات", "التواصل"]
@@ -32,7 +33,7 @@ class NavBar extends StatelessWidget {
         filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
         child: Container(
           height: 72,
-          padding: const EdgeInsets.symmetric(horizontal: 24),
+          padding: EdgeInsets.symmetric(horizontal: isMobile ? 12 : 24),
           decoration: BoxDecoration(
             color: isDark
                 ? AppColors.bgDark.withValues(alpha: 0.8)
@@ -62,7 +63,7 @@ class NavBar extends StatelessWidget {
                     Text(
                       isAr ? PortfolioData.nameAr : PortfolioData.nameEn,
                       style: TextStyle(
-                        fontSize: 17,
+                        fontSize: isMobile ? 15 : 17,
                         fontWeight: FontWeight.w800,
                         color: isDark ? Colors.white : AppColors.textLightPrimary,
                       ),
@@ -144,7 +145,7 @@ class NavBar extends StatelessWidget {
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 ),
               ),
-              const SizedBox(width: 8),
+              SizedBox(width: isMobile ? 6 : 8),
 
               // Dark/Light Theme Toggle
               IconButton(
@@ -161,7 +162,7 @@ class NavBar extends StatelessWidget {
                       : AppColors.bgLightSecondary,
                 ),
               ),
-              const SizedBox(width: 8),
+              SizedBox(width: isMobile ? 6 : 8),
 
               // CV Download Button
               IconButton(
@@ -174,30 +175,44 @@ class NavBar extends StatelessWidget {
                       : AppColors.bgLightSecondary,
                 ),
               ),
-              const SizedBox(width: 8),
+              SizedBox(width: isMobile ? 6 : 8),
 
-              // Hire Me / CV Button
-              ElevatedButton.icon(
-                onPressed: () => UrlHelper.openWhatsApp(),
-                icon: const FaIcon(FontAwesomeIcons.whatsapp, size: 15),
-                label: Text(
-                  isAr ? "تواصل" : "Hire Me",
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 13,
+              // Hire Me / WhatsApp Button (icon-only on mobile)
+              if (isMobile)
+                IconButton(
+                  onPressed: () => UrlHelper.openWhatsApp(),
+                  icon: const FaIcon(FontAwesomeIcons.whatsapp, size: 17),
+                  tooltip: isAr ? "تواصل" : "Hire Me",
+                  style: IconButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                )
+              else
+                ElevatedButton.icon(
+                  onPressed: () => UrlHelper.openWhatsApp(),
+                  icon: const FaIcon(FontAwesomeIcons.whatsapp, size: 15),
+                  label: Text(
+                    isAr ? "تواصل" : "Hire Me",
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 13,
+                    ),
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 14, vertical: 10),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    elevation: 0,
                   ),
                 ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  foregroundColor: Colors.white,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  elevation: 0,
-                ),
-              ),
             ],
           ),
         ),
