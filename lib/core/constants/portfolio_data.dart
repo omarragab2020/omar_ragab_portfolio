@@ -501,9 +501,9 @@ class PortfolioData {
       icon: Icons.menu_book_rounded,
       primaryColor: Color(0xFF10B981),
       isFeatured: true,
-      imagePath: "assets/projects/quran_manhaj.png",
+      imagePath: "assets/projects/darb_new.jpg",
       galleryImages: [
-        "assets/projects/quran_manhaj.png",
+        "assets/projects/darb_new.jpg",
         "assets/projects/tawfeer_screen_5.jpg",
         "assets/projects/tawfeer_screen_4.jpg",
         "assets/projects/tawfeer_screen_3.jpg",
