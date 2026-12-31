@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/constants/portfolio_data.dart';
 import '../../core/theme/app_colors.dart';
+import 'animated_counter.dart';
 import 'glass_container.dart';
 
 class StatsSection extends StatelessWidget {
@@ -13,28 +14,32 @@ class StatsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final stats = [
       {
-        "value": "${PortfolioData.yearsOfExperience}+",
+        "targetValue": PortfolioData.yearsOfExperience,
+        "suffix": "+",
         "labelEn": "Years of Experience",
         "labelAr": "سنوات من الخبرة العملية",
         "icon": Icons.work_history_rounded,
         "color": AppColors.primary,
       },
       {
-        "value": "${PortfolioData.totalProjects}",
+        "targetValue": PortfolioData.totalProjects,
+        "suffix": "",
         "labelEn": "Completed Projects",
         "labelAr": "مشاريع وتطبيقات منجزة",
         "icon": Icons.phone_android_rounded,
         "color": AppColors.secondary,
       },
       {
-        "value": "50K+",
+        "targetValue": 50000,
+        "suffix": "K+",
         "labelEn": "Active App Users",
         "labelAr": "مستخدمين نشطين للتطبيقات",
         "icon": Icons.group_rounded,
         "color": AppColors.accent,
       },
       {
-        "value": "${PortfolioData.storeProjectsCount}",
+        "targetValue": PortfolioData.storeProjectsCount,
+        "suffix": "",
         "labelEn": "Store-Published Apps",
         "labelAr": "تطبيقات منشورة بالمتاجر",
         "icon": Icons.storefront_rounded,
@@ -60,6 +65,8 @@ class StatsSection extends StatelessWidget {
           ),
           itemBuilder: (context, index) {
             final item = stats[index];
+            final targetValue = item["targetValue"] as int;
+            final suffix = item["suffix"] as String;
             final color = item["color"] as Color;
 
             return GlassContainer(
@@ -87,8 +94,11 @@ class StatsSection extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      Text(
-                        item["value"] as String,
+                      // Animated counter: counts up from 0 to targetValue
+                      AnimatedCounter(
+                        targetValue: targetValue,
+                        suffix: suffix,
+                        duration: const Duration(milliseconds: 1500),
                         style: TextStyle(
                           fontSize: isMobile ? 20 : 26,
                           fontWeight: FontWeight.w900,
