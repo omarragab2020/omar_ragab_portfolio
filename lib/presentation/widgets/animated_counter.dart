@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 
-/// A widget that counts up from 0 to a target number with animation.
-/// Supports triggering on scroll visibility via [play].
+/// A widget that counts up from 0 to [targetValue] using a single
+/// [AnimationController] with [Curves.easeOutCubic].
+///
+/// - Animates only the number; [suffix] stays static.
+/// - Respects [MediaQuery.disableAnimations].
+/// - Runs once per visit when [play] becomes true and never resets.
 class AnimatedCounter extends StatefulWidget {
   final int targetValue;
   final String suffix; // e.g. "+", "K+", ""
@@ -13,9 +17,9 @@ class AnimatedCounter extends StatefulWidget {
     super.key,
     required this.targetValue,
     this.suffix = "",
-    this.duration = const Duration(milliseconds: 1200),
+    this.duration = const Duration(milliseconds: 1800),
     required this.style,
-    this.play = true,
+    this.play = false,
   });
 
   @override
@@ -24,8 +28,9 @@ class AnimatedCounter extends StatefulWidget {
 
 class _AnimatedCounterState extends State<AnimatedCounter>
     with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
+  late final AnimationController _controller;
   late Animation<double> _animation;
+  bool _hasStarted = false;
 
   @override
   void initState() {
@@ -34,31 +39,46 @@ class _AnimatedCounterState extends State<AnimatedCounter>
       vsync: this,
       duration: widget.duration,
     );
-    _animation = Tween<double>(begin: 0, end: widget.targetValue.toDouble())
-        .animate(CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeOutCubic,
-    ));
+    _animation = _buildAnimation();
+  }
 
-    if (widget.play) {
-      _controller.forward(from: 0);
-    }
+  Animation<double> _buildAnimation() {
+    return Tween<double>(begin: 0, end: widget.targetValue.toDouble()).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: Curves.easeOutCubic,
+      ),
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _maybeStart();
   }
 
   @override
   void didUpdateWidget(covariant AnimatedCounter oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.targetValue != widget.targetValue) {
-      _animation = Tween<double>(begin: 0, end: widget.targetValue.toDouble())
-          .animate(CurvedAnimation(
-        parent: _controller,
-        curve: Curves.easeOutCubic,
-      ));
+    if (oldWidget.duration != widget.duration) {
+      _controller.duration = widget.duration;
     }
-    if (widget.play && !oldWidget.play) {
+    if (oldWidget.targetValue != widget.targetValue) {
+      _animation = _buildAnimation();
+    }
+    _maybeStart();
+  }
+
+  void _maybeStart() {
+    final disableAnimations = MediaQuery.of(context).disableAnimations;
+    if (disableAnimations) {
+      _hasStarted = true;
+      _controller.value = 1.0;
+      return;
+    }
+    if (widget.play && !_hasStarted) {
+      _hasStarted = true;
       _controller.forward(from: 0);
-    } else if (!widget.play && oldWidget.play) {
-      _controller.reset();
     }
   }
 
@@ -70,15 +90,32 @@ class _AnimatedCounterState extends State<AnimatedCounter>
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _animation,
-      builder: (context, child) {
-        final currentValue = _animation.value.round();
-        return Text(
-          "$currentValue${widget.suffix}",
-          style: widget.style,
-        );
-      },
+    final disableAnimations = MediaQuery.of(context).disableAnimations;
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (disableAnimations)
+          Text(
+            "${widget.targetValue}",
+            style: widget.style,
+          )
+        else
+          AnimatedBuilder(
+            animation: _animation,
+            builder: (context, child) {
+              return Text(
+                "${_animation.value.round()}",
+                style: widget.style,
+              );
+            },
+          ),
+        if (widget.suffix.isNotEmpty)
+          Text(
+            widget.suffix,
+            style: widget.style,
+          ),
+      ],
     );
   }
 }

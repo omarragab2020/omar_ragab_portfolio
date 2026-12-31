@@ -17,13 +17,21 @@ class StatsSection extends StatefulWidget {
 class _StatsSectionState extends State<StatsSection>
     with WidgetsBindingObserver {
   ScrollPosition? _scrollPosition;
-  bool _isVisible = false;
-  bool _hasAnimated = false;
+  bool _hasEnteredViewport = false;
+  static const double _visibilityThreshold = 0.3;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeMetrics() {
+    super.didChangeMetrics();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _checkVisibility();
+    });
   }
 
   @override
@@ -37,7 +45,6 @@ class _StatsSectionState extends State<StatsSection>
   void didChangeDependencies() {
     super.didChangeDependencies();
     _attachScrollListener();
-    // Check visibility after layout
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _checkVisibility();
     });
@@ -60,22 +67,23 @@ class _StatsSectionState extends State<StatsSection>
   }
 
   void _checkVisibility() {
-    if (!mounted) return;
+    if (!mounted || _hasEnteredViewport) return;
     final renderObject = context.findRenderObject();
     if (renderObject is! RenderBox || !renderObject.hasSize) return;
 
+    final height = renderObject.size.height;
+    if (height <= 0) return;
+
     final top = renderObject.localToGlobal(Offset.zero).dy;
-    final bottom = top + renderObject.size.height;
+    final bottom = top + height;
     final screenHeight = MediaQuery.of(context).size.height;
 
-    // Trigger when 80% of section is in viewport
-    final inViewport = top < screenHeight * 0.8 && bottom > screenHeight * 0.1;
+    final visibleTop = top.clamp(0.0, screenHeight);
+    final visibleBottom = bottom.clamp(0.0, screenHeight);
+    final visibleFraction = (visibleBottom - visibleTop) / height;
 
-    if (inViewport && !_hasAnimated) {
-      setState(() {
-        _isVisible = true;
-        _hasAnimated = true;
-      });
+    if (visibleFraction >= _visibilityThreshold) {
+      setState(() => _hasEnteredViewport = true);
     }
   }
 
@@ -166,8 +174,8 @@ class _StatsSectionState extends State<StatsSection>
                       AnimatedCounter(
                         targetValue: targetValue,
                         suffix: suffix,
-                        play: _isVisible,
-                        duration: const Duration(milliseconds: 1400),
+                        play: _hasEnteredViewport,
+                        duration: const Duration(milliseconds: 1800),
                         style: TextStyle(
                           fontSize: isMobile ? 20 : 26,
                           fontWeight: FontWeight.w900,
