@@ -1,4 +1,5 @@
-﻿import 'package:url_launcher/url_launcher.dart';
+﻿import 'package:flutter/foundation.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../constants/portfolio_data.dart';
 
 class UrlHelper {
@@ -7,6 +8,17 @@ class UrlHelper {
     if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
       throw Exception("Could not launch $urlString");
     }
+  }
+
+  static Future<void> openCV() async {
+    final Uri cvUri = kIsWeb
+        ? Uri.base.resolve(PortfolioData.cvFileName)
+        : Uri.parse(PortfolioData.cvUrl);
+    await launchUrl(
+      cvUri,
+      mode: LaunchMode.externalApplication,
+      webOnlyWindowName: '_blank',
+    );
   }
 
   static Future<void> openEmail([String? subject, String? body]) async {

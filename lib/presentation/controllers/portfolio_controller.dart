@@ -174,13 +174,11 @@ class PortfolioController extends ChangeNotifier {
           "📬 Get in Touch with Omar:\n   Email: ${PortfolioData.email}\n   Phone/WhatsApp: ${PortfolioData.displayPhone}\n   LinkedIn: ${PortfolioData.linkedinUrl}\n   GitHub: ${PortfolioData.githubUrl}";
       _terminalHistory.add(TerminalEntry(command: input, response: resp));
     } else if (cmd == "cv") {
-      UrlHelper.openWhatsApp(
-        "Hi Omar, I would like to receive your latest CV PDF.",
-      );
+      UrlHelper.openCV();
       _terminalHistory.add(
         TerminalEntry(
           command: input,
-          response: "📄 Initiating CV request via WhatsApp & opening contact channel...",
+          response: "📄 Opening Omar's latest CV PDF...",
         ),
       );
     } else if (cmd == "sudo hire" || cmd == "hire") {

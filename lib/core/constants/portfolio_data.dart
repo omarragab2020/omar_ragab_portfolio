@@ -140,6 +140,9 @@ class PortfolioData {
   static const String linkedinUrl =
       "https://linkedin.com/in/omar-ragab-347200212";
   static const String whatsappUrl = "https://wa.me/201018027405";
+  static const String cvFileName = "Omar_Ragab_Flutter_Developer_CV.pdf";
+  static const String cvUrl =
+      "https://omar-ragab-portfolio-three.vercel.app/Omar_Ragab_Flutter_Developer_CV.pdf";
   static const String profileImage = "assets/images/omar_profile.jpg";
 
   static const String bioEn =

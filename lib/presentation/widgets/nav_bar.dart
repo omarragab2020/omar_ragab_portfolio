@@ -165,7 +165,7 @@ class NavBar extends StatelessWidget {
 
               // CV Download Button
               IconButton(
-                onPressed: () => UrlHelper.openEmail(),
+                onPressed: () => UrlHelper.openCV(),
                 icon: const FaIcon(FontAwesomeIcons.filePdf, size: 15),
                 tooltip: isAr ? "تحميل السيرة الذاتية" : "Download CV",
                 style: IconButton.styleFrom(
