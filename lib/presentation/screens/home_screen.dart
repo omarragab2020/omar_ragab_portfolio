@@ -230,50 +230,53 @@ class _HomeScreenState extends State<HomeScreen> {
             if (MediaQuery.of(context).size.width < 768)
               Positioned(
                 bottom: 14,
-                left: 16,
-                right: 16,
+                left: 0,
+                right: 0,
                 child: Center(
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(30),
-                    child: BackdropFilter(
-                      filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-                        decoration: BoxDecoration(
-                          color: isDark
-                              ? const Color(0xFF0D1117).withValues(alpha: 0.88)
-                              : Colors.white.withValues(alpha: 0.90),
-                          borderRadius: BorderRadius.circular(30),
-                          border: Border.all(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(30),
+                      child: BackdropFilter(
+                        filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                          decoration: BoxDecoration(
                             color: isDark
-                                ? AppColors.borderDark
-                                : AppColors.borderLight,
-                            width: 1.2,
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.primary.withValues(alpha: 0.28),
-                              blurRadius: 20,
-                              offset: const Offset(0, 6),
+                                ? const Color(0xFF0D1117).withValues(alpha: 0.88)
+                                : Colors.white.withValues(alpha: 0.90),
+                            borderRadius: BorderRadius.circular(30),
+                            border: Border.all(
+                              color: isDark
+                                  ? AppColors.borderDark
+                                  : AppColors.borderLight,
+                              width: 1.2,
                             ),
-                          ],
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            _buildMobileNavIcon(0, Icons.home_rounded,
-                                isAr ? "الرئيسية" : "Home", controller.activeNavIndex, isDark),
-                            _buildMobileNavIcon(1, Icons.person_rounded,
-                                isAr ? "عني" : "About", controller.activeNavIndex, isDark),
-                            _buildMobileNavIcon(2, Icons.work_rounded,
-                                isAr ? "الخبرات" : "Career", controller.activeNavIndex, isDark),
-                            _buildMobileNavIcon(3, Icons.layers_rounded,
-                                isAr ? "المشاريع" : "Projects", controller.activeNavIndex, isDark),
-                            _buildMobileNavIcon(4, Icons.code_rounded,
-                                isAr ? "المهارات" : "Skills", controller.activeNavIndex, isDark),
-                            _buildMobileNavIcon(5, Icons.mail_rounded,
-                                isAr ? "تواصل" : "Contact", controller.activeNavIndex, isDark),
-                          ],
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.primary.withValues(alpha: 0.28),
+                                blurRadius: 20,
+                                offset: const Offset(0, 6),
+                              ),
+                            ],
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              _buildMobileNavIcon(0, Icons.home_rounded,
+                                  isAr ? "الرئيسية" : "Home", controller.activeNavIndex, isDark),
+                              _buildMobileNavIcon(1, Icons.person_rounded,
+                                  isAr ? "عني" : "About", controller.activeNavIndex, isDark),
+                              _buildMobileNavIcon(2, Icons.work_rounded,
+                                  isAr ? "الخبرات" : "Career", controller.activeNavIndex, isDark),
+                              _buildMobileNavIcon(3, Icons.layers_rounded,
+                                  isAr ? "المشاريع" : "Projects", controller.activeNavIndex, isDark),
+                              _buildMobileNavIcon(4, Icons.code_rounded,
+                                  isAr ? "المهارات" : "Skills", controller.activeNavIndex, isDark),
+                              _buildMobileNavIcon(5, Icons.mail_rounded,
+                                  isAr ? "تواصل" : "Contact", controller.activeNavIndex, isDark),
+                            ],
+                          ),
                         ),
                       ),
                     ),

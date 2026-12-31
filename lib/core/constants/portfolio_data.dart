@@ -133,9 +133,8 @@ class PortfolioData {
   static const String email = "omarragab712000@gmail.com";
   static const String phone = "+201018027405";
   static const String displayPhone = "01018027405";
-  static const String locationEn = "Mansoura, Egypt (Open to Remote Globally)";
-  static const String locationAr =
-      "المنصورة، مصر (متاح للعمل عن بُعد محلياً وعالمياً)";
+  static const String locationEn = "Mansoura, Egypt";
+  static const String locationAr = "المنصورة، مصر";
   static const String githubUrl = "https://github.com/omarragab2020";
   static const String linkedinUrl =
       "https://linkedin.com/in/omar-ragab-347200212";

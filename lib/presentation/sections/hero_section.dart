@@ -97,9 +97,7 @@ class HeroSection extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  isArabic
-                      ? "متاح للعمل (Full-time & Remote)"
-                      : "Available for new projects",
+                  isArabic ? "متاح للعمل" : "Available for Work",
                   style: const TextStyle(
                     color: AppColors.success,
                     fontSize: 12,
@@ -169,7 +167,7 @@ class HeroSection extends StatelessWidget {
                   ),
                   const SizedBox(width: 3),
                   Text(
-                    isArabic ? "المنصورة، مصر" : "Egypt",
+                    isArabic ? "المنصورة، مصر" : "Mansoura, Egypt",
                     style: TextStyle(
                       fontSize: 11,
                       color: isDark ? Colors.white70 : Colors.black87,
@@ -361,9 +359,7 @@ class HeroSection extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Text(
-                isArabic
-                    ? "متاح للعمل (Full-time & Remote Projects)"
-                    : "Available for new projects",
+                isArabic ? "متاح للعمل" : "Available for Work",
                 style: const TextStyle(
                   color: AppColors.success,
                   fontSize: 12,
@@ -625,7 +621,7 @@ class HeroSection extends StatelessWidget {
                     ),
                     const SizedBox(width: 4),
                     Text(
-                      isArabic ? "المنصورة، مصر" : "Egypt",
+                      isArabic ? "المنصورة، مصر" : "Mansoura, Egypt",
                       style: TextStyle(
                         fontSize: 11,
                         color: isDark ? Colors.white60 : Colors.black54,
