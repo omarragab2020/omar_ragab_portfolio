@@ -17,17 +17,23 @@ class StatsSection extends StatefulWidget {
 class _StatsSectionState extends State<StatsSection> {
   ScrollPosition? _scrollPosition;
   bool _isVisible = false;
+  bool _hasAnimated = false;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final newPosition = Scrollable.maybeOf(context)?.position;
-    if (newPosition != _scrollPosition) {
-      _scrollPosition?.removeListener(_checkVisibility);
-      _scrollPosition = newPosition;
-      _scrollPosition?.addListener(_checkVisibility);
-    }
+    _attachScrollListener();
     WidgetsBinding.instance.addPostFrameCallback((_) => _checkVisibility());
+  }
+
+  void _attachScrollListener() {
+    final newPosition = Scrollable.maybeOf(context)?.position;
+    if (newPosition == _scrollPosition) return;
+    _scrollPosition?.removeListener(_checkVisibility);
+    _scrollPosition = newPosition;
+    if (_scrollPosition != null) {
+      _scrollPosition!.addListener(_checkVisibility);
+    }
   }
 
   void _checkVisibility() {
@@ -39,13 +45,13 @@ class _StatsSectionState extends State<StatsSection> {
     final bottom = top + renderObject.size.height;
     final screenHeight = MediaQuery.of(context).size.height;
 
-    final inViewport = top < screenHeight * 0.92 && bottom > 60;
-    final completelyOut = bottom < 0 || top > screenHeight;
+    final inViewport = top < screenHeight * 0.82 && bottom > 0;
 
-    if (inViewport && !_isVisible) {
-      setState(() => _isVisible = true);
-    } else if (completelyOut && _isVisible) {
-      setState(() => _isVisible = false);
+    if (inViewport && !_hasAnimated) {
+      setState(() {
+        _isVisible = true;
+        _hasAnimated = true;
+      });
     }
   }
 
