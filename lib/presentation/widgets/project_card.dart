@@ -4,7 +4,7 @@ import '../../core/constants/portfolio_data.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/url_helper.dart';
 import 'glass_container.dart';
-import 'project_modal.dart';
+import 'project_modal.dart' deferred as project_modal;
 import 'store_icons.dart';
 
 class ProjectCard extends StatefulWidget {
@@ -330,8 +330,10 @@ class _ProjectCardState extends State<ProjectCard> {
                         children: [
                           Expanded(
                             child: TextButton.icon(
-                              onPressed: () {
-                                ProjectModal.show(
+                              onPressed: () async {
+                                await project_modal.loadLibrary();
+                                if (!context.mounted) return;
+                                project_modal.ProjectModal.show(
                                   context,
                                   project,
                                   widget.isArabic,
