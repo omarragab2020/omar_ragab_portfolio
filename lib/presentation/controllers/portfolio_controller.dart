@@ -56,8 +56,10 @@ class PortfolioController extends ChangeNotifier {
           .toList();
     }
 
-    // Sort to guarantee store-published projects appear first while preserving defined order
+    // Sort to guarantee Engeez Water is first, then store-published projects, preserving defined order
     list.sort((a, b) {
+      if (a.id == 'engeez_water' && b.id != 'engeez_water') return -1;
+      if (b.id == 'engeez_water' && a.id != 'engeez_water') return 1;
       final aHasStore = (a.playStoreUrl != null || a.appStoreUrl != null)
           ? 1
           : 0;
@@ -67,7 +69,9 @@ class PortfolioController extends ChangeNotifier {
       if (aHasStore != bHasStore) {
         return bHasStore.compareTo(aHasStore);
       }
-      return 0;
+      return PortfolioData.projects
+          .indexOf(a)
+          .compareTo(PortfolioData.projects.indexOf(b));
     });
 
     return list;
