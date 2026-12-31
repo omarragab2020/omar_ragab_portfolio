@@ -187,13 +187,13 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                         ),
                         const SizedBox(width: 10),
 
-                        // Dots Indicator
+                        // Dots Indicator - optimized
                         Row(
                           mainAxisSize: MainAxisSize.min,
                           children: List.generate(
                             projects.length,
                             (dotIndex) => AnimatedContainer(
-                              duration: const Duration(milliseconds: 250),
+                              duration: const Duration(milliseconds: 150),
                               margin: const EdgeInsets.symmetric(horizontal: 3),
                               width: _currentPage == dotIndex ? 20 : 6,
                               height: 6,
