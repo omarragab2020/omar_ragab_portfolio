@@ -14,16 +14,39 @@ class StatsSection extends StatefulWidget {
   State<StatsSection> createState() => _StatsSectionState();
 }
 
-class _StatsSectionState extends State<StatsSection> {
+class _StatsSectionState extends State<StatsSection>
+    with WidgetsBindingObserver {
   ScrollPosition? _scrollPosition;
   bool _isVisible = false;
   bool _hasAnimated = false;
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _scrollPosition?.removeListener(_checkVisibility);
+    super.dispose();
+  }
+
+  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     _attachScrollListener();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _checkVisibility());
+    // Check visibility after layout
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _checkVisibility();
+    });
+  }
+
+  @override
+  void didUpdateWidget(covariant StatsSection oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _attachScrollListener();
   }
 
   void _attachScrollListener() {
@@ -45,7 +68,8 @@ class _StatsSectionState extends State<StatsSection> {
     final bottom = top + renderObject.size.height;
     final screenHeight = MediaQuery.of(context).size.height;
 
-    final inViewport = top < screenHeight * 0.82 && bottom > 0;
+    // Trigger when 80% of section is in viewport
+    final inViewport = top < screenHeight * 0.8 && bottom > screenHeight * 0.1;
 
     if (inViewport && !_hasAnimated) {
       setState(() {
@@ -53,12 +77,6 @@ class _StatsSectionState extends State<StatsSection> {
         _hasAnimated = true;
       });
     }
-  }
-
-  @override
-  void dispose() {
-    _scrollPosition?.removeListener(_checkVisibility);
-    super.dispose();
   }
 
   @override
@@ -149,7 +167,7 @@ class _StatsSectionState extends State<StatsSection> {
                         targetValue: targetValue,
                         suffix: suffix,
                         play: _isVisible,
-                        duration: const Duration(milliseconds: 1200),
+                        duration: const Duration(milliseconds: 1400),
                         style: TextStyle(
                           fontSize: isMobile ? 20 : 26,
                           fontWeight: FontWeight.w900,
