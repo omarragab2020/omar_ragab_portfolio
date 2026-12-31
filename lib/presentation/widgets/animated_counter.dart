@@ -33,8 +33,25 @@ class _AnimatedCounterState extends State<AnimatedCounter>
       duration: widget.duration,
     );
     _animation = Tween<double>(begin: 0, end: widget.targetValue.toDouble())
-        .animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
+        .animate(CurvedAnimation(
+      parent: _controller,
+      curve: const Interval(0.0, 1.0, curve: Curves.easeOutCubic),
+    ));
+    
+    // Ensure animation restarts if widget is rebuilt in a list
+    _controller.reset();
     _controller.forward();
+  }
+
+  @override
+  void didUpdateWidget(covariant AnimatedCounter oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.targetValue != widget.targetValue) {
+      _animation = Tween<double>(begin: 0, end: widget.targetValue.toDouble())
+          .animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
+      _controller.reset();
+      _controller.forward();
+    }
   }
 
   @override
