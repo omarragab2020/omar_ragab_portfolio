@@ -65,12 +65,12 @@ class _ProjectCardState extends State<ProjectCard> {
                       top: Radius.circular(isMobile ? 16 : 20),
                     ),
                     child: Container(
-                      height: isMobile ? 135 : 160,
+                      height: isMobile ? 130 : 140,
                       width: double.infinity,
                       decoration: const BoxDecoration(
                         color: Colors.white,
                       ),
-                      padding: EdgeInsets.all(isMobile ? 14 : 20),
+                      padding: EdgeInsets.all(isMobile ? 12 : 14),
                       child: project.imagePath.isNotEmpty
                           ? Image.asset(
                               project.imagePath,
@@ -217,7 +217,7 @@ class _ProjectCardState extends State<ProjectCard> {
               // Content
               Expanded(
                 child: Padding(
-                  padding: EdgeInsets.all(isMobile ? 12 : 16),
+                  padding: EdgeInsets.all(isMobile ? 12 : 14),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -227,7 +227,7 @@ class _ProjectCardState extends State<ProjectCard> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: isMobile ? 15 : 17,
+                          fontSize: isMobile ? 15 : 16,
                           fontWeight: FontWeight.bold,
                           color: isDark
                               ? AppColors.textDarkPrimary
@@ -242,12 +242,12 @@ class _ProjectCardState extends State<ProjectCard> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: isMobile ? 11 : 12,
+                          fontSize: isMobile ? 11 : 11.5,
                           color: project.primaryColor,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      SizedBox(height: isMobile ? 6 : 10),
+                      SizedBox(height: isMobile ? 6 : 8),
 
                       // Description with clean line clamping
                       Text(
@@ -257,14 +257,14 @@ class _ProjectCardState extends State<ProjectCard> {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: isMobile ? 11.5 : 12.5,
+                          fontSize: isMobile ? 11.5 : 12,
                           color: isDark
                               ? AppColors.textDarkSecondary
                               : AppColors.textLightSecondary,
-                          height: 1.4,
+                          height: 1.35,
                         ),
                       ),
-                      SizedBox(height: isMobile ? 8 : 12),
+                      SizedBox(height: isMobile ? 8 : 10),
 
                       // Tech Badges
                       Wrap(

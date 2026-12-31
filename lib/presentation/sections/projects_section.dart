@@ -135,7 +135,7 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                 return Column(
                   children: [
                     SizedBox(
-                      height: 410,
+                      height: 380,
                       child: PageView.builder(
                         controller: _pageController,
                         itemCount: projects.length,
@@ -244,9 +244,9 @@ class _ProjectsSectionState extends State<ProjectsSection> {
                 itemCount: projects.length,
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: isTablet ? 2 : 3,
-                  crossAxisSpacing: 18,
-                  mainAxisSpacing: 18,
-                  childAspectRatio: isTablet ? 0.72 : 0.68,
+                  crossAxisSpacing: 16,
+                  mainAxisSpacing: 16,
+                  mainAxisExtent: isTablet ? 390 : 380,
                 ),
                 itemBuilder: (context, index) {
                   return ProjectCard(
