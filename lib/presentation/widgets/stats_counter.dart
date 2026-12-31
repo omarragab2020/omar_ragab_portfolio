@@ -5,10 +5,55 @@ import '../../core/theme/app_colors.dart';
 import 'animated_counter.dart';
 import 'glass_container.dart';
 
-class StatsSection extends StatelessWidget {
+class StatsSection extends StatefulWidget {
   final bool isArabic;
 
   const StatsSection({super.key, required this.isArabic});
+
+  @override
+  State<StatsSection> createState() => _StatsSectionState();
+}
+
+class _StatsSectionState extends State<StatsSection> {
+  ScrollPosition? _scrollPosition;
+  bool _isVisible = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final newPosition = Scrollable.maybeOf(context)?.position;
+    if (newPosition != _scrollPosition) {
+      _scrollPosition?.removeListener(_checkVisibility);
+      _scrollPosition = newPosition;
+      _scrollPosition?.addListener(_checkVisibility);
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) => _checkVisibility());
+  }
+
+  void _checkVisibility() {
+    if (!mounted) return;
+    final renderObject = context.findRenderObject();
+    if (renderObject is! RenderBox || !renderObject.hasSize) return;
+
+    final top = renderObject.localToGlobal(Offset.zero).dy;
+    final bottom = top + renderObject.size.height;
+    final screenHeight = MediaQuery.of(context).size.height;
+
+    final inViewport = top < screenHeight * 0.92 && bottom > 60;
+    final completelyOut = bottom < 0 || top > screenHeight;
+
+    if (inViewport && !_isVisible) {
+      setState(() => _isVisible = true);
+    } else if (completelyOut && _isVisible) {
+      setState(() => _isVisible = false);
+    }
+  }
+
+  @override
+  void dispose() {
+    _scrollPosition?.removeListener(_checkVisibility);
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +75,7 @@ class StatsSection extends StatelessWidget {
         "color": AppColors.secondary,
       },
       {
-        "targetValue": 50000,
+        "targetValue": 50,
         "suffix": "K+",
         "labelEn": "Active App Users",
         "labelAr": "مستخدمين نشطين للتطبيقات",
@@ -94,11 +139,11 @@ class StatsSection extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      // Animated counter: counts up from 0 to targetValue
                       AnimatedCounter(
                         targetValue: targetValue,
                         suffix: suffix,
-                        duration: const Duration(milliseconds: 1500),
+                        play: _isVisible,
+                        duration: const Duration(milliseconds: 1200),
                         style: TextStyle(
                           fontSize: isMobile ? 20 : 26,
                           fontWeight: FontWeight.w900,
@@ -110,7 +155,7 @@ class StatsSection extends StatelessWidget {
                   ),
                   SizedBox(height: isMobile ? 4 : 8),
                   Text(
-                    isArabic
+                    widget.isArabic
                         ? item["labelAr"] as String
                         : item["labelEn"] as String,
                     textAlign: TextAlign.center,

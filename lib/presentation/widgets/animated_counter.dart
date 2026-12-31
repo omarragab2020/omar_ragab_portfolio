@@ -1,19 +1,21 @@
 import 'package:flutter/material.dart';
 
 /// A widget that counts up from 0 to a target number with animation.
-/// Supports plain numbers, numbers with "+" suffix, and "K+" notation.
+/// Supports triggering on scroll visibility via [play].
 class AnimatedCounter extends StatefulWidget {
   final int targetValue;
   final String suffix; // e.g. "+", "K+", ""
   final Duration duration;
   final TextStyle style;
+  final bool play;
 
   const AnimatedCounter({
     super.key,
     required this.targetValue,
     this.suffix = "",
-    this.duration = const Duration(milliseconds: 1500),
+    this.duration = const Duration(milliseconds: 1200),
     required this.style,
+    this.play = true,
   });
 
   @override
@@ -35,12 +37,12 @@ class _AnimatedCounterState extends State<AnimatedCounter>
     _animation = Tween<double>(begin: 0, end: widget.targetValue.toDouble())
         .animate(CurvedAnimation(
       parent: _controller,
-      curve: const Interval(0.0, 1.0, curve: Curves.easeOutCubic),
+      curve: Curves.easeOutCubic,
     ));
-    
-    // Ensure animation restarts if widget is rebuilt in a list
-    _controller.reset();
-    _controller.forward();
+
+    if (widget.play) {
+      _controller.forward(from: 0);
+    }
   }
 
   @override
@@ -48,9 +50,15 @@ class _AnimatedCounterState extends State<AnimatedCounter>
     super.didUpdateWidget(oldWidget);
     if (oldWidget.targetValue != widget.targetValue) {
       _animation = Tween<double>(begin: 0, end: widget.targetValue.toDouble())
-          .animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
+          .animate(CurvedAnimation(
+        parent: _controller,
+        curve: Curves.easeOutCubic,
+      ));
+    }
+    if (widget.play && !oldWidget.play) {
+      _controller.forward(from: 0);
+    } else if (!widget.play && oldWidget.play) {
       _controller.reset();
-      _controller.forward();
     }
   }
 
